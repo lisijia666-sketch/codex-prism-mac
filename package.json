@@ -1,7 +1,7 @@
 {
   "name": "codex-prism",
   "version": "0.2.1",
-  "description": "Mac version of Codex Prism. Optical UI, Prism Dock, wallpaper studio and pixel companions for the macOS ChatGPT app (com.openai.codex). GPL-3.0, based on XiGuaOhh/codex-prism.",
+  "description": "Codex Prism for Windows and macOS. One tree: install:codex uses the Windows MSIX launcher or the macOS LaunchAgent. GPL-3.0. Windows source synced from XiGuaOhh/codex-prism v0.2.1.",
   "type": "module",
   "license": "GPL-3.0-only",
   "author": "XiGuaOhh (Ported from RMvdesi/obsidian-prism)",

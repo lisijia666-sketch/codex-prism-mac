@@ -8,11 +8,12 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-2563eb?style=flat-square)](./LICENSE)
 [![Node.js >= 22](https://img.shields.io/badge/Node.js-%3E%3D%2022.0.0-16a34a?style=flat-square)](https://nodejs.org/)
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%20MSIX-1e293b?style=flat-square)](#)
 [![Platform: macOS](https://img.shields.io/badge/Platform-macOS-1e293b?style=flat-square)](#)
 
 </div>
 
-> **This repository is the Mac version.** It is based on [XiGuaOhh/codex-prism](https://github.com/XiGuaOhh/codex-prism) v0.2.1 and launches ChatGPT (`com.openai.codex`) on macOS with the same Prism UI. The Windows launcher remains in the tree.
+> **Windows and Mac live in this one tree.** The Windows files match [XiGuaOhh/codex-prism](https://github.com/XiGuaOhh/codex-prism) v0.2.1. `npm run install:codex` installs the MSIX launcher on Windows and the LaunchAgent on macOS. The UI is the same.
 
 > **Non-Affiliation, Attribution & License Notice**
 >
@@ -149,8 +150,8 @@ Installation and normal use require no third-party `npm` dependencies. If you ha
 
 ```powershell
 # Only run the next two lines when installing from the remote repository
-git clone https://github.com/XiGuaOhh/codex-prism.git
-cd codex-prism
+git clone https://github.com/lisijia666-sketch/codex-prism-mac.git
+cd codex-prism-mac
 
 # 1. Install shortcuts, register silent logon daemon, and attach to Codex
 npm run install:codex

@@ -8,11 +8,12 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-2563eb?style=flat-square)](./LICENSE)
 [![Node.js >= 22](https://img.shields.io/badge/Node.js-%3E%3D%2022.0.0-16a34a?style=flat-square)](https://nodejs.org/)
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows%20MSIX-1e293b?style=flat-square)](#)
 [![Platform: macOS](https://img.shields.io/badge/Platform-macOS-1e293b?style=flat-square)](#)
 
 </div>
 
-> **本仓库是 Mac 版本。** 基于 [XiGuaOhh/codex-prism](https://github.com/XiGuaOhh/codex-prism) v0.2.1，在 macOS 上启动 ChatGPT（`com.openai.codex`）并注入同一套界面。Windows 启动壳仍保留。
+> **Windows 版和 Mac 版在同一份源码里。** Windows 部分与 [XiGuaOhh/codex-prism](https://github.com/XiGuaOhh/codex-prism) v0.2.1 一致。`npm run install:codex` 在 Windows 上安装 MSIX 启动壳，在 macOS 上安装 LaunchAgent，界面是同一套。
 
 > **非官方声明、上游署名与开源协议说明**
 >
@@ -148,8 +149,8 @@ npm run probe
 
 ```powershell
 # 仅从远程仓库安装时执行以下两行
-git clone https://github.com/XiGuaOhh/codex-prism.git
-cd codex-prism
+git clone https://github.com/lisijia666-sketch/codex-prism-mac.git
+cd codex-prism-mac
 
 # 1. 一键安装快捷方式、注册登录自启守护并立即挂载到当前 Codex
 npm run install:codex
