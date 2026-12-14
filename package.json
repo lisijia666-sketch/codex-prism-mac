@@ -1,0 +1,48 @@
+{
+  "name": "codex-prism",
+  "version": "0.2.1",
+  "description": "Mac version of Codex Prism. Optical UI, Prism Dock, wallpaper studio and pixel companions for the macOS ChatGPT app (com.openai.codex). GPL-3.0, based on XiGuaOhh/codex-prism.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "author": "XiGuaOhh (Ported from RMvdesi/obsidian-prism)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lisijia666-sketch/codex-prism-mac.git"
+  },
+  "homepage": "https://github.com/lisijia666-sketch/codex-prism-mac#readme",
+  "bugs": {
+    "url": "https://github.com/lisijia666-sketch/codex-prism-mac/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "codex-prism": "./bin/codex-prism.mjs"
+  },
+  "scripts": {
+    "install:codex": "node bin/codex-prism.mjs install",
+    "uninstall:codex": "node bin/codex-prism.mjs uninstall",
+    "launch": "node bin/codex-prism.mjs launch",
+    "daemon": "node bin/codex-prism.mjs daemon",
+    "stop": "node bin/codex-prism.mjs stop",
+    "status": "node bin/codex-prism.mjs status",
+    "doctor": "node bin/codex-prism.mjs doctor",
+    "probe": "node src/tools/probe-codex-compat.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:renderer": "node --test test/renderer.browser.mjs",
+    "update:pack": "node src/tools/publisher.mjs pack",
+    "update:reset": "node bin/codex-prism.mjs reset-ui",
+    "update:key": "node src/tools/publisher.mjs init",
+    "test:gates": "node src/tools/privacy-gate.mjs"
+  },
+  "keywords": [
+    "codex",
+    "openai-codex",
+    "theme",
+    "optical-ui",
+    "wallpaper",
+    "obsidian-prism",
+    "cdp",
+    "gpl-3.0"
+  ]
+}
