@@ -265,8 +265,7 @@ function wallpaperView(ui) {
       ...[['dim',text('底色遮罩','Tint'),90],['blur',text('景深模糊','Blur'),24],['panelAlpha',text('面板浓度','Panels'),100],['bubbleAlpha',text('气泡浓度','Bubbles'),100],['convOverlay',text('对话蒙版','Chat mask'),85]].map(([key,label,max])=>slider(label,key,max,'wallpaper',key==='blur'?'px':'%'))),
     card(line(fit,segments(fit,[['cover',text('铺满','Cover')],['contain',text('完整','Contain')]],wp.fit,v=>update({fit:v}))),
       segments(pos,[['left','←'],['top','↑'],['center',text('居中','Center')],['bottom','↓'],['right','→']],wp.position,v=>update({position:v}),'wide'),
-      line(pause,toggle(pause,wp.pauseOnBlur,v=>update({pauseOnBlur:v}))),
-      config.blurSaver && !wp.pauseOnBlur && note(text('「动效」里的失焦自动节能也会暂停视频。','Save power on blur in Motion also pauses video.'))),
+      line(pause,toggle(pause,wp.pauseOnBlur,v=>update({pauseOnBlur:v})))),
   ];
 }
 function motionView(ui) {
@@ -322,7 +321,7 @@ function motionView(ui) {
       option('onDemand',text('按需渲染','Render on demand'),text('静置后让装饰和闲置桌宠定格，交互或任务开始时唤醒。','Rest idle effects and pets until the next interaction or task.')),
       option('smartVideo',text('智能视频降帧','Adaptive video rate'),text('阅读时极光流光降至 30 帧，交互恢复 60 帧。高帧率导入视频仅限制显示帧率。','Spectrum decodes at 30 fps while reading and 60 fps on activity. Fast imports limit presentation only.')),
       option('freezeOnScroll',text('滚动冻结壁纸','Freeze while scrolling'),text('浏览对话时停在当前视频帧，松手后接着播放。','Hold the current video frame while scrolling through a conversation.')),
-      option('blurSaver',text('失焦自动节能','Save power on blur'),text('窗口失去焦点时暂停壁纸和装饰，保留画面与任务状态。','Pause wallpaper and decorations when unfocused. Keep the current frame and task status.')),
+      option('blurSaver',text('失焦自动节能','Save power on blur'),text('窗口失去焦点时暂停装饰，保留画面与任务状态。视频是否继续播放由壁纸开关决定。','Pause decorations when unfocused. Keep the picture and task status. The wallpaper switch decides whether video keeps playing.')),
       option('inputPriority',text('输入优先','Prioritize typing'),text('输入和选词期间暂停视频，延后玻璃重绘，保留光标和输入法。','Hold video and defer lens updates while typing or composing.'))),
     card(heading(text('性能','Performance')),
       line(light,toggle(light,config.performanceMode,v=>patchConfig({performanceMode:v}))),

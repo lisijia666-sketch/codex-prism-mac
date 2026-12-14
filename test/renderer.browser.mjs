@@ -1236,16 +1236,15 @@ test('blur saver keeps the last visible frame and never overrides a manual pause
   },value);
   const paused=()=>video.evaluate(v=>v.paused);
   await focus(false);
-  assert.equal(await paused(),true);
+  assert.equal(await paused(),false);
   assert.equal(await page.locator('.cp-horizon').count(),1);
   await update({blurSaver:false});
   assert.equal(await paused(),false);
-  await update({blurSaver:true});
   await scroll();
   await focus(true);
   assert.equal(await paused(),true);
   await page.waitForFunction(()=>!document.querySelector('video').paused);
-  await update({blurSaver:false,wallpaper:{...SPECTRUM,enabled:true,kind:'video',pauseOnBlur:true}});
+  await update({blurSaver:true,wallpaper:{...SPECTRUM,enabled:true,kind:'video',pauseOnBlur:true}});
   await focus(false);
   assert.equal(await paused(),true);
   await focus(true);

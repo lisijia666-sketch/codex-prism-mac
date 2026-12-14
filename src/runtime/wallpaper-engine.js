@@ -74,7 +74,7 @@
     function syncVideoPlayback() {
       if (mediaEl?.tagName !== 'VIDEO') return;
       const busy = (typing && config.inputPriority) || (scrolling && config.freezeOnScroll);
-      const away = (pauseOnBlur || config.blurSaver) && (doc.hidden || !doc.hasFocus());
+      const away = pauseOnBlur && (doc.hidden || !doc.hasFocus());
       if (!activeEnabled || busy || away || (config.deepSleep && doc.hidden)) {
         if (!mediaEl.paused) paintHold(mediaEl);
         if (holdEl) holdEl.hidden = false;
