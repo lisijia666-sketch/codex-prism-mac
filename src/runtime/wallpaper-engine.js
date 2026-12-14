@@ -37,7 +37,7 @@
       if (!w || !h) return;
       if (!holdEl || !holdEl.isConnected) {
         holdEl = doc.createElement('canvas');
-        holdEl.className = 'cp-wp-media';
+        holdEl.className = 'cp-wp-media cp-wp-hold';
         holdEl.hidden = true;
         holdEl.setAttribute('aria-hidden', 'true');
         video.after(holdEl);
@@ -146,7 +146,10 @@
       const rootEl = doc.documentElement;
 
       rootEl.style.setProperty('--codex-prism-dim', String((Number(wp.dim ?? 28)) / 100));
-      rootEl.style.setProperty('--codex-prism-blur', `${Number(wp.blur ?? 3)}px`);
+      const blurPx = Math.max(0, Number(wp.blur ?? 3) || 0);
+      rootEl.style.setProperty('--codex-prism-blur', `${blurPx}px`);
+      if (blurPx > 0) rootEl.setAttribute('data-codex-prism-wp-blur', '1');
+      else rootEl.removeAttribute('data-codex-prism-wp-blur');
       rootEl.style.setProperty('--codex-prism-panel-alpha', String((Number(wp.panelAlpha ?? 56)) / 100));
       rootEl.style.setProperty('--codex-prism-bubble-alpha', String((Number(wp.bubbleAlpha ?? 54)) / 100));
       rootEl.style.setProperty('--codex-prism-conv-overlay', String((Number(wp.convOverlay ?? 18)) / 100));
@@ -204,7 +207,20 @@
         }
         mediaEl.src = useScene ? sceneImage(wp.scene, true) : stream?.url || mediaSrc;
       }
+      // Static pictures stay on the layer itself. A filtered <img> is discarded
+      // on macOS when the window loses focus, and the solid --cp-bg shows through.
+      pinStill(wantTag === 'IMG' ? mediaEl.currentSrc || mediaEl.src : '');
       syncVideoPlayback();
+    }
+
+    function pinStill(src) {
+      if (!layer) return;
+      if (!src) {
+        layer.style.removeProperty('background-image');
+        return;
+      }
+      const safe = String(src).replace(/["\\\n\r\u0000]/g, '');
+      layer.style.backgroundImage = `url("${safe}")`;
     }
 
     function setMediaBlob(blob, mime, cfg, index, low) {

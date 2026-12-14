@@ -178,18 +178,26 @@ html[data-codex-prism-enabled="1"]:is([data-codex-prism-glow="1"],[data-codex-pr
   }
   &::after { content:none!important; }
 }
-#codex-prism-wallpaper-layer { position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden; background:var(--cp-bg); }
+#codex-prism-wallpaper-layer {
+  position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+  background-color:var(--cp-bg); background-repeat:no-repeat;
+  background-position:var(--codex-prism-pos); background-size:var(--codex-prism-fit);
+}
 .cp-wp-media {
   position:absolute; inset:calc(var(--codex-prism-blur)*-2);
   width:calc(100% + var(--codex-prism-blur)*4); height:calc(100% + var(--codex-prism-blur)*4);
   max-width:none; object-fit:var(--codex-prism-fit); object-position:var(--codex-prism-pos);
-  filter:blur(var(--codex-prism-blur));
 }
+/* blur(0) still promotes a layer, and macOS drops that layer when the window blurs. */
+html[data-codex-prism-wp-blur="1"] .cp-wp-media { filter:blur(var(--codex-prism-blur)); }
+.cp-wp-hold { filter:none!important; }
 .cp-wp-dim { position:absolute; inset:0; background:var(--cp-bg); opacity:var(--codex-prism-dim); }
 html[data-codex-prism-enabled="1"][data-codex-prism-wallpaper="1"] {
   --cp-panel:color-mix(in srgb,var(--cp-card) calc(var(--codex-prism-panel-alpha)*100%),transparent);
   --cp-bubble:color-mix(in srgb,color-mix(in srgb,var(--cp-tint) 16%,var(--cp-card)) calc(var(--codex-prism-bubble-alpha)*100%),transparent);
   & body, & #root { background:transparent!important; }
+  /* Keep the app above the wallpaper without parking the picture at a negative z-index. */
+  & #root { position:relative; z-index:1; }
   & #root [data-app-shell-frame] {
     background:linear-gradient(var(--cp-side) 0,color-mix(in srgb,var(--cp-side) 74%,transparent) 20px,transparent 52px)!important;
   }
