@@ -21,6 +21,41 @@
     let pauseOnBlur = true, scrolling = false, typing = false;
     let activeEnabled = false;
     let destroyed = false;
+    let holdEl = null;
+
+    function dropHold() {
+      holdEl?.remove();
+      holdEl = null;
+    }
+
+    // A paused or blurred video layer is discarded on macOS, so keep the last
+    // decoded frame on a canvas. Paint while the element is still playing.
+    function paintHold(video = mediaEl) {
+      if (!video || video.tagName !== 'VIDEO' || video.readyState < 2) return;
+      const w = video.videoWidth;
+      const h = video.videoHeight;
+      if (!w || !h) return;
+      if (!holdEl || !holdEl.isConnected) {
+        holdEl = doc.createElement('canvas');
+        holdEl.className = 'cp-wp-media';
+        holdEl.hidden = true;
+        holdEl.setAttribute('aria-hidden', 'true');
+        video.after(holdEl);
+      }
+      if (holdEl.width !== w) holdEl.width = w;
+      if (holdEl.height !== h) holdEl.height = h;
+      try { holdEl.getContext('2d').drawImage(video, 0, 0, w, h); } catch {}
+    }
+
+    function watchFrames(video) {
+      if (typeof video.requestVideoFrameCallback !== 'function') return;
+      const tick = () => {
+        if (destroyed || mediaEl !== video) return;
+        if (!video.paused && video.readyState >= 2) paintHold(video);
+        video.requestVideoFrameCallback(tick);
+      };
+      video.requestVideoFrameCallback(tick);
+    }
 
     const cleanup = [];
     const listen = (t, type, fn, opts) => {
@@ -41,8 +76,11 @@
       const busy = (typing && config.inputPriority) || (scrolling && config.freezeOnScroll);
       const away = (pauseOnBlur || config.blurSaver) && (doc.hidden || !doc.hasFocus());
       if (!activeEnabled || busy || away || (config.deepSleep && doc.hidden)) {
+        if (!mediaEl.paused) paintHold(mediaEl);
+        if (holdEl) holdEl.hidden = false;
         try { mediaEl.pause(); } catch {}
       } else {
+        if (holdEl) holdEl.hidden = true;
         if (!mediaEl.paused) return syncReading();
         try { Promise.resolve(mediaEl.play()).catch(() => {}); } catch {}
       }
@@ -79,6 +117,7 @@
 
     function removeLayer() {
       stopStream();
+      dropHold();
       if (mediaEl) {
         try { if (typeof mediaEl.pause === 'function') mediaEl.pause(); } catch {}
         mediaEl.remove();
@@ -136,12 +175,14 @@
         mediaEl = doc.createElement(wantTag === 'VIDEO' ? 'video' : 'img');
         mediaEl.className = 'cp-wp-media';
         mediaEl.alt = '';
+        dropHold();
         if (wantTag === 'VIDEO') {
           mediaEl.muted = true;
           mediaEl.loop = true;
           // Playback is controlled by syncVideoPlayback, including while the window is hidden.
           mediaEl.preload = 'auto';
           mediaEl.playsInline = true;
+          watchFrames(mediaEl);
         }
         hostLayer.insertBefore(mediaEl, dimEl || null);
       }
