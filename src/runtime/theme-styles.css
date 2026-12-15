@@ -89,6 +89,11 @@ html[data-codex-prism-enabled="1"]:not([data-codex-prism-skin="host"]) {
   --color-background-composer-action-bar:var(--cp-panel)!important;
   --composer-layout-surface-background:var(--cp-panel)!important;
 }
+/* Windows host menus stay #f8f8f9. Dark ink on that panel reads as blank.
+   macOS keeps the host menu color. */
+html[data-codex-os="win32"][data-codex-prism-enabled="1"]:not([data-codex-prism-skin="host"]) {
+  --color-codex-application-menu:var(--cp-card)!important;
+}
 html[data-codex-prism-ui-font="1"] body {
   font-family:var(--codex-prism-ui-font),var(--font-sans,"Microsoft YaHei UI",system-ui)!important;
   --codex-content-font-family:var(--codex-prism-ui-font),system-ui!important;
