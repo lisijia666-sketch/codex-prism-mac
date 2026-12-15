@@ -29,8 +29,9 @@ test('dock launch is adopted only while the bare app is still new', () => {
   assert.equal(parseEtime('01:02:03'), 3_723_000);
   assert.equal(parseEtime('1-01:02:03'), 90_123_000);
   assert.equal(parseEtime(''), null);
-  assert.equal(shouldAdoptBare({ bare: true, ageMs: 4_000, now: 200_000, lastAt: 0 }), true);
-  assert.equal(shouldAdoptBare({ bare: true, ageMs: 4_000, now: 200_000, lastAt: 100_000 }), false);
+  assert.equal(shouldAdoptBare({ bare: true, ageMs: 4_000, now: 200_000, lastAt: 0 }), false);
+  assert.equal(shouldAdoptBare({ bare: true, ageMs: 12_000, now: 200_000, lastAt: 0 }), true);
+  assert.equal(shouldAdoptBare({ bare: true, ageMs: 12_000, now: 200_000, lastAt: 100_000 }), false);
   assert.equal(shouldAdoptBare({ bare: true, ageMs: 600_000, now: 200_000, lastAt: 0 }), false);
   assert.equal(shouldAdoptBare({ bare: false, ageMs: 4_000, now: 200_000, lastAt: 0 }), false);
 });

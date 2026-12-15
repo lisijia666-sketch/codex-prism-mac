@@ -13,6 +13,7 @@ export const CDP_ARGS = Object.freeze([
   '--remote-debugging-port=0',
   '--remote-debugging-address=127.0.0.1',
 ]);
+export const ADOPT_MIN_AGE_MS = 8_000;
 export const ADOPT_MAX_AGE_MS = 90_000;
 export const ADOPT_COOLDOWN_MS = 120_000;
 
@@ -54,11 +55,12 @@ export function shouldAdoptBare({
   ageMs,
   now,
   lastAt = 0,
+  minAgeMs = ADOPT_MIN_AGE_MS,
   maxAgeMs = ADOPT_MAX_AGE_MS,
   cooldownMs = ADOPT_COOLDOWN_MS,
 }) {
   if (!bare) return false;
-  if (ageMs == null || ageMs < 0 || ageMs > maxAgeMs) return false;
+  if (ageMs == null || ageMs < minAgeMs || ageMs > maxAgeMs) return false;
   if (lastAt && now - lastAt < cooldownMs) return false;
   return true;
 }
@@ -185,6 +187,19 @@ function processAgeMs(pid) {
     return parseEtime(run('/bin/ps', ['-p', String(pid), '-o', 'etime='], 2000));
   } catch {
     return null;
+  }
+}
+
+function waitUntilMainGone(app, timeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline && describeCodexApp({ force: true }).mainProcessCount > 0) sleepSync(200);
+  cachedProbe = null;
+  return describeCodexApp({ force: true }).mainProcessCount === 0;
+}
+
+function signalMainPids(app, signal) {
+  for (const pid of mainPids(app)) {
+    try { process.kill(pid, signal); } catch {}
   }
 }
 
@@ -337,12 +352,15 @@ export function adoptBareCodexSync() {
   try {
     run('/usr/bin/osascript', ['-e', `tell application id ${JSON.stringify(app.bundleId || BUNDLE_ID)} to quit`], 15000);
   } catch {
-    return { action: 'quit-failed', ageMs };
+    // The failed-start dialog swallows the AppleEvent. Fall through and signal the main pid.
   }
-  const deadline = Date.now() + 8000;
-  while (Date.now() < deadline && describeCodexApp({ force: true }).mainProcessCount > 0) sleepSync(200);
-  cachedProbe = null;
-  if (describeCodexApp({ force: true }).mainProcessCount > 0) return { action: 'quit-timeout', ageMs };
+  if (!waitUntilMainGone(app, 4000)) {
+    signalMainPids(app, 'SIGTERM');
+    if (!waitUntilMainGone(app, 2000)) {
+      signalMainPids(app, 'SIGKILL');
+      if (!waitUntilMainGone(app, 2000)) return { action: 'quit-timeout', ageMs };
+    }
+  }
   const launched = launchCodexViaHelperSync();
   return { action: 'relaunched', ageMs, activePort: launched.activePort || 0 };
 }

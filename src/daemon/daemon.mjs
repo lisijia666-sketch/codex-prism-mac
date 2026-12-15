@@ -366,8 +366,8 @@ export async function runDaemon({ homeDir = os.homedir() } = {}) {
       for (const entry of sessions.values()) entry.session.close();
       sessions.clear();
 
-      // Check once every 15s whether Codex is running bare without CDP port
-      if (Date.now() - lastBareCheckAt > 15000) {
+      // Bare Dock launches on Codex 26.1212 die in bootstrap and leave the dialog up.
+      if (Date.now() - lastBareCheckAt > 5000) {
         lastBareCheckAt = Date.now();
         try {
           const info = await probeCodexPackage({ force: true });
