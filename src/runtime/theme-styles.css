@@ -201,10 +201,13 @@ html[data-codex-prism-enabled="1"][data-codex-prism-wallpaper="1"] {
   & #root [data-app-shell-frame] {
     background:linear-gradient(var(--cp-side) 0,color-mix(in srgb,var(--cp-side) 74%,transparent) 20px,transparent 52px)!important;
   }
-  & #root [data-app-shell-left-panel-appearance] {
+  /* Codex 26.1212 paints the whole workspace with a 50% white material. */
+  & #root [data-app-shell-workspace-row] { background:transparent!important; }
+  & #root :is([data-app-shell-left-panel-appearance], .app-shell-left-panel) {
     background:color-mix(in srgb,var(--cp-side) calc(var(--codex-prism-panel-alpha)*100%),transparent)!important;
     backdrop-filter:blur(18px) saturate(1.18);
   }
+  & #root [data-composer-surface-variant] [data-composer-body] { background:transparent!important; }
   /* This is a sibling behind main, not an ancestor of it. Keep its outline. */
   & #root [data-app-shell-surface-backing] { background:transparent!important; }
   & #root [data-app-shell-main-surface] [data-app-shell-fade] {
