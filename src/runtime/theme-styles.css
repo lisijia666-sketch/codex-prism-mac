@@ -214,7 +214,9 @@ html[data-codex-prism-enabled="1"][data-codex-prism-wallpaper="1"] {
   }
   & #root [data-composer-surface-variant] [data-composer-body] { background:transparent!important; }
   /* This is a sibling behind main, not an ancestor of it. Keep its outline. */
-  & #root [data-app-shell-surface-backing] { background:transparent!important; }
+  /* Newer macOS shells paint the same opaque fill on ::before. */
+  & #root [data-app-shell-surface-backing],
+  & #root [data-app-shell-surface-backing]::before { background:transparent!important; }
   & #root [data-app-shell-main-surface] [data-app-shell-fade] {
     background:transparent!important;
     backdrop-filter:blur(7px);

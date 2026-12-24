@@ -26,6 +26,7 @@ const html = `<!doctype html><html data-theme="dark" lang="zh-CN"><style>
   [data-app-shell-frame]{display:flex;height:100vh;padding-top:36px}
   header{position:absolute;inset:0 0 auto;height:36px}
   [data-app-shell-surface-backing]{position:absolute;inset:36px 0 0 268px;background:#0e0e11}
+  [data-app-shell-surface-backing]::before{content:"";position:absolute;inset:0;background:#0e0e11}
   aside{width:268px} main{flex:1;position:relative;isolation:isolate}
   [data-app-shell-fade]{position:absolute;inset:46px 0 auto;height:40px;background:linear-gradient(#0e0e11,transparent)}
   .host-footer{position:absolute;inset:auto 0 0;pointer-events:none}
@@ -214,14 +215,17 @@ test('wallpaper shows through the backing and the conversation, then restores th
   const paint = () => page.evaluate(() => {
     const style = sel => getComputedStyle(document.querySelector(sel));
     return [style('[data-app-shell-surface-backing]').backgroundColor,
-      style('main').backgroundColor,style('[data-app-shell-fade]').backgroundImage];
+      style('main').backgroundColor,style('[data-app-shell-fade]').backgroundImage,
+      getComputedStyle(document.querySelector('[data-app-shell-surface-backing]'),'::before').backgroundColor];
   });
-  const [back,main,fade] = await paint();
+  const [back,main,fade,fill] = await paint();
   assert.equal(back,transparent);
+  assert.equal(fill,transparent);
   assert.doesNotMatch(main,/^rgb\(/);
   assert.doesNotMatch(fade,/\brgb\(/);
   await page.evaluate(cfg=>window.__codexPrismApplyHostState(cfg,false),normalizeConfig({mascot:{enabled:false}}));
   assert.equal((await paint())[0],'rgb(14, 14, 17)');
+  assert.equal((await paint())[3],'rgb(14, 14, 17)');
   assert.equal(await page.locator('#codex-prism-wallpaper-layer').count(),0);
   const plain=await sample();
   painted.forEach((sample,i)=>{
