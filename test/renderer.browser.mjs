@@ -193,6 +193,23 @@ test('Prism Spectrum falls back to a muted native loop when the stream cannot op
 });
 
 const transparent = 'rgba(0, 0, 0, 0)';
+test('class-based sidebar shares the chat mask without extra wallpaper blur',async t => {
+  const page = await fixture(t,{wallpaper:{enabled:true,scene:'aurora',blur:0,panelAlpha:56,convOverlay:25}});
+  await page.evaluate(()=>{
+    const sidebar=document.querySelector('aside');
+    sidebar.removeAttribute('data-app-shell-left-panel-appearance');
+    sidebar.classList.add('app-shell-left-panel');
+  });
+  const styles=await page.evaluate(()=>{
+    const side=getComputedStyle(document.querySelector('aside'));
+    const main=getComputedStyle(document.querySelector('main'));
+    return [side.backdropFilter,side.backgroundColor,main.backgroundColor,side.backgroundImage,main.backgroundImage];
+  });
+  assert.equal(styles[0],'none');
+  assert.equal(styles[1],styles[2]);
+  assert.equal(styles[3],styles[4]);
+});
+
 test('wallpaper shows through the backing and the conversation, then restores the shell',async t => {
   const page = await fixture(t,{wallpaper:{enabled:true,scene:'aurora'}});
   await page.locator('.cp-wp-media').evaluate(img=>img.decode());

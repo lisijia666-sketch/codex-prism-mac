@@ -208,7 +208,7 @@ html[data-codex-prism-enabled="1"][data-codex-prism-wallpaper="1"] {
   }
   /* Codex 26.1212 paints the whole workspace with a 50% white material. */
   & #root [data-app-shell-workspace-row] { background:transparent!important; }
-  & #root :is([data-app-shell-left-panel-appearance], .app-shell-left-panel) {
+  & #root [data-app-shell-left-panel-appearance]:not(.app-shell-left-panel) {
     background:color-mix(in srgb,var(--cp-side) calc(var(--codex-prism-panel-alpha)*100%),transparent)!important;
     backdrop-filter:blur(18px) saturate(1.18);
   }
@@ -222,6 +222,9 @@ html[data-codex-prism-enabled="1"][data-codex-prism-wallpaper="1"] {
     backdrop-filter:blur(7px);
     mask-image:linear-gradient(#000,transparent);
   }
+  /* Let the wallpaper engine control blur across the whole window. */
+  & #root .app-shell-left-panel { backdrop-filter:none!important; }
+  & #root .app-shell-left-panel,
   & #root [data-app-shell-main-surface] {
     background:linear-gradient(180deg,color-mix(in srgb,var(--cp-bg) 32%,transparent),transparent 19%,transparent 72%,color-mix(in srgb,var(--cp-bg) 20%,transparent)),color-mix(in srgb,var(--cp-bg) calc(var(--codex-prism-conv-overlay)*100%),transparent)!important;
   }
